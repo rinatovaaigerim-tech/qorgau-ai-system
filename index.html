@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QORGAU — құқықтық және цифрлық көмекші</title>
+  <style>
+    :root { --navy:#10243a; --blue:#1769aa; --light:#f3f7fb; --ink:#1c2b39; --muted:#667789; --line:#dce5ee; --green:#16794b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; background:var(--light); color:var(--ink); }
+    header { background:linear-gradient(120deg,#10243a,#1769aa); color:white; padding:28px 20px; }
+    .wrap { max-width:1050px; margin:auto; }
+    .brand { display:flex; align-items:center; gap:13px; }
+    .logo { width:48px;height:48px;border:2px solid #fff;border-radius:14px;display:grid;place-items:center;font-weight:bold;font-size:20px; }
+    h1 { margin:0;font-size:28px;letter-spacing:1px; }
+    header p { margin:7px 0 0;color:#dceeff; }
+    nav { display:flex;gap:9px;flex-wrap:wrap;margin-top:24px; }
+    nav button { border:1px solid #ffffff55;background:#ffffff12;color:white;padding:10px 14px;border-radius:9px;cursor:pointer; }
+    nav button.active, nav button:hover { background:white;color:var(--navy); }
+    main { padding:26px 18px 50px; }
+    .hero { background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px; }
+    .hero h2 { margin:0 0 8px;font-size:23px; }
+    .hero p { margin:0;color:var(--muted);line-height:1.55; }
+    .grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px; }
+    .card { background:white;border:1px solid var(--line);border-radius:14px;padding:20px; }
+    .card h3 { margin:0 0 9px;font-size:18px; }
+    .card p { color:var(--muted);line-height:1.5; }
+    .icon { font-size:25px;margin-bottom:10px; }
+    .page { display:none; }
+    .page.active { display:block; }
+    label { display:block;font-weight:600;margin:14px 0 7px; }
+    input,textarea,select { width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:9px;font:inherit;background:white; }
+    textarea { min-height:110px;resize:vertical; }
+    .primary { background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:600;cursor:pointer;margin-top:12px; }
+    .primary:hover { filter:brightness(.93); }
+    .result { margin-top:15px;padding:14px;border-radius:10px;background:#edf5fc;border:1px solid #cfe1f1;line-height:1.55;white-space:pre-wrap; }
+    .warning { background:#fff7e8;border-color:#f0d59b; }
+    .success { background:#edf8f1;border-color:#b8dfc6; }
+    .muted { color:var(--muted);font-size:13px;line-height:1.5; }
+    .question { padding:14px 0;border-bottom:1px solid var(--line); }
+    .question label { font-weight:400;display:flex;gap:9px;align-items:flex-start;margin:9px 0; }
+    .question input { width:auto;margin-top:3px; }
+    footer { text-align:center;color:var(--muted);font-size:13px;padding:20px; }
+    @media(max-width:600px){ h1{font-size:23px;} header{padding:22px 16px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">Q</div>
+      <div><h1>QORGAU</h1><p>Құқықтық сауаттылық және цифрлық қауіпсіздік жүйесі</p></div>
+    </div>
+    <nav>
+      <button class="active" data-page="home">Басты бет</button>
+      <button data-page="assistant">Құқықтық көмекші</button>
+      <button data-page="check">Алаяқтықты тексеру</button>
+      <button data-page="quiz">Білімді тексеру</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="hero">
+      <h2>Құқықтарыңызды біліңіз. Цифрлық ортада қауіпсіз болыңыз.</h2>
+      <p>QORGAU — азаматтарға құқықтық ақпарат алуға, ықтимал интернет-алаяқтық белгілерін тануға және цифрлық қауіпсіздік дағдыларын дамытуға көмектесетін демонстрациялық платформа.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="icon">⚖️</div><h3>Құқықтық көмекші</h3><p>Құқықтық тақырып бойынша бастапқы ақпарат пен әрекет ету жолдарын алыңыз.</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>Цифрлық қауіпсіздік</h3><p>Күмәнді хабарламалардағы ықтимал алаяқтық белгілерін тексеріңіз.</p></div>
+      <div class="card"><div class="icon">📚</div><h3>Құқықтық сауаттылық</h3><p>Қысқа тест арқылы қауіпсіздік және құқық тақырыптарындағы біліміңізді тексеріңіз.</p></div>
+    </div>
+  </section>
+
+  <section id="assistant" class="page">
+    <div class="card">
+      <h2>Құқықтық көмекші</h2>
+      <p class="muted">Сұрағыңызды жазыңыз. Жүйе төмендегі тақырыптар бойынша алдын ала дайындалған ақпарат ұсынады.</p>
+      <label for="legalTopic">Тақырып</label>
+      <select id="legalTopic">
+        <option value="fraud">Интернет-алаяқтық</option>
+        <option value="data">Жеке деректерді қорғау</option>
+        <option value="rights">Құқық бұзушылық туралы хабарлау</option>
+        <option value="unknown">Басқа сұрақ</option>
+      </select>
+      <label for="legalQuestion">Сұрағыңыз</label>
+      <textarea id="legalQuestion" placeholder="Мысалы: Егер банк картамның деректерін беріп қойсам, не істеуім керек?"></textarea>
+      <button class="primary" id="askBtn">Жауап алу</button>
+      <div id="legalResult" class="result" hidden></div>
+    </div>
+  </section>
+
+  <section id="check" class="page">
+    <div class="card">
+      <h2>Күмәнді хабарламаны тексеру</h2>
+      <p class="muted">Хабарлама мәтінін енгізіңіз. Бұл қарапайым демонстрациялық тексеру: ол тек белгілі қауіп белгілерін іздейді және алаяқтықты нақты дәлелдемейді.</p>
+      <label for="message">Хабарлама мәтіні</label>
+      <textarea id="message" placeholder="Мысалы: Сіздің картаңыз бұғатталды. Сілтемеге өтіп, SMS кодты енгізіңіз..."></textarea>
+      <button class="primary" id="checkBtn">Тексеру</button>
+      <div id="checkResult" class="result" hidden></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="page">
+    <div class="card">
+      <h2>Құқықтық және цифрлық сауаттылық тесті</h2>
+      <form id="quizForm">
+        <div class="question">
+          <strong>1. Бейтаныс адам SMS арқылы келген растау кодын сұраса, не істейсіз?</strong>
+          <label><input type="radio" name="q1" value="0"> Кодты жіберемін</label>
+          <label><input type="radio" name="q1" value="1"> Кодты ешкімге бермеймін</label>
+          <label><input type="radio" name="q1" value="0"> Хабарламаны достарыма таратамын</label>
+        </div>
+        <div class="question">
+          <strong>2. Күмәнді сілтемені ашпас бұрын не істеу керек?</strong>
+          <label><input type="radio" name="q2" value="1"> Жіберушіні және сілтеменің мекенжайын тексеру</label>
+          <label><input type="radio" name="q2" value="0"> Бірден ашу</label>
+          <label><input type="radio" name="q2" value="0"> Барлық жеке деректерді енгізу</label>
+        </div>
+        <div class="question">
+          <strong>3. Интернет-алаяқтыққа тап болсаңыз, не істеген дұрыс?</strong>
+          <label><input type="radio" name="q3" value="0"> Ешкімге айтпау</label>
+          <label><input type="radio" name="q3" value="1"> Банкке дереу хабарласып, құқық қорғау органына жүгіну</label>
+          <label><input type="radio" name="q3" value="0"> Алаяққа тағы ақша жіберу</label>
+        </div>
+        <button class="primary" type="submit">Нәтижені көру</button>
+      </form>
+      <div id="quizResult" class="result" hidden></div>
+    </div>
+  </section>
+</main>
+<footer>QORGAU © 2026 · Демонстрациялық прототип</footer>
+
+<script>
+  const navButtons = document.querySelectorAll('nav button');
+  navButtons.forEach(button => button.addEventListener('click', () => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+  }));
+
+  document.getElementById('askBtn').addEventListener('click', () => {
+    const topic = document.getElementById('legalTopic').value;
+    const question = document.getElementById('legalQuestion').value.trim();
+    const answers = {
+      fraud: 'Егер алаяқтыққа күмәндансаңыз: 1) ақша аудармаңыз және кодтарды бермеңіз; 2) банкке ресми нөмірі арқылы дереу хабарласыңыз; 3) хат-хабарлар мен түбіртектерді сақтаңыз; 4) полицияға немесе 102 нөміріне хабарласыңыз.',
+      data: 'Жеке деректерді тек сенімді әрі қажетті жағдайда ғана беріңіз. Құпиясөздер мен SMS-кодтарды ешкімге айтпаңыз. Деректеріңіз таралды деп ойласаңыз, құпиясөздерді ауыстырып, тиісті сервис пен банкке хабарласыңыз.',
+      rights: 'Құқық бұзушылық туралы хабарлау үшін полицияға 102 нөмірі арқылы немесе жақын жердегі полиция бөлімшесіне жүгінуге болады. Оқиғаға қатысты уақыт, орын, хабарламалар және өзге дәлелдерді сақтаңыз.',
+      unknown: 'Бұл демонстрациялық нұсқада сұрағыңызға нақты жауап дайындалмаған. Құқықтық мәселе бойынша ресми құқықтық ақпарат көздеріне немесе заңгерге жүгініңіз.'
+    };
+    const result = document.getElementById('legalResult');
+    result.textContent = (question ? 'Сұрағыңыз: ' + question + '\\n\\n' : '') + answers[topic] + '\\n\\nЕскерту: бұл жалпы ақпарат, жеке құқықтық қорытынды емес.';
+    result.hidden = false;
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', () => {
+    const text = document.getElementById('message').value.toLowerCase();
+    const signs = [
+      ['sms', 'SMS немесе растау кодын сұрау'],
+      ['код', 'Құпия кодты сұрау'],
+      ['пароль', 'Құпиясөзді сұрау'],
+      ['құпиясөз', 'Құпиясөзді сұрау'],
+      ['карта', 'Банк картасының деректерін сұрау'],
+      ['сілтеме', 'Сілтемеге өтуге шақыру'],
+      ['бұғаттал', 'Шұғыл бұғаттау туралы қорқыту'],
+      ['ұтып', 'Күтпеген ұтыс туралы уәде'],
+      ['ақша аудар', 'Ақша аударуды талап ету']
+    ];
+    const found = signs.filter(([word]) => text.includes(word)).map(([,label]) => label);
+    const result = document.getElementById('checkResult');
+    result.className = 'result ' + (found.length ? 'warning' : 'success');
+    result.textContent = found.length
+      ? 'Назар аударыңыз! Күмән тудыратын белгілер табылды:\\n• ' + [...new Set(found)].join('\\n• ') + '\\n\\nСілтемені ашпаңыз, код пен банк деректерін бермеңіз. Хабарламаның шынайылығын ұйымның ресми байланыс арнасы арқылы тексеріңіз.'
+      : 'Көрсетілген қарапайым сөздік бойынша айқын қауіп белгісі табылмады. Бұл хабарламаның қауіпсіз екенін білдірмейді: мәтінді мұқият тексеріп, белгісіз сілтемелерді ашпаңыз.';
+    result.hidden = false;
+  });
+
+  document.getElementById('quizForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    const answered = ['q1','q2','q3'].filter(q => data.has(q)).length;
+    const score = ['q1','q2','q3'].reduce((sum,q) => sum + Number(data.get(q) || 0), 0);
+    const result = document.getElementById('quizResult');
+    result.className = 'result success';
+    result.textContent = answered < 3
+      ? 'Барлық сұраққа жауап беріңіз. Қазір ' + answered + '/3 сұраққа жауап берілді.'
+      : 'Сіздің нәтижеңіз: ' + score + '/3. ' + (score === 3 ? 'Жарайсыз! Қауіпсіздік ережелерін жақсы білесіз.' : 'Қателерді қарап, қауіпсіздік ережелерін қайталап шығыңыз.');
+    result.hidden = false;
+  });
+</script>
+</body>
+</html>
